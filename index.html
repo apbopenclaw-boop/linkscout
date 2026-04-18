@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkScout — AI-Powered Backlink Research</title>
+  <meta name="description" content="Find backlink opportunities your competitors have and you don't. Powered by open data and AI. No $99/mo dashboards — just ask.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .chat-bubble {
+      position: relative;
+      background: #1e1b4b;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .chat-bubble-user {
+      background: #4f46e5;
+      border-radius: 12px;
+      padding: 12px 18px;
+    }
+    .glow {
+      box-shadow: 0 0 60px rgba(99, 102, 241, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-white antialiased">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-7 h-7 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span class="text-lg font-bold">LinkScout</span>
+      </div>
+      <a href="#waitlist" class="bg-indigo-600 hover:bg-indigo-500 text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">
+        Join Waitlist
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-block mb-6 px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-300 text-sm font-medium">
+        Built on open data — no proprietary crawlers needed
+      </div>
+      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+        Backlink research,<br>
+        <span class="gradient-text">just ask your AI agent</span>
+      </h1>
+      <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-10">
+        Find every domain linking to your competitors but not you.
+        No dashboards to learn. No $99/mo subscriptions.
+        Just tell the agent what you need.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#waitlist" class="bg-indigo-600 hover:bg-indigo-500 font-semibold px-8 py-3.5 rounded-lg text-lg transition-colors">
+          Get Early Access
+        </a>
+        <a href="#how" class="border border-slate-700 hover:border-slate-500 font-medium px-8 py-3.5 rounded-lg text-lg text-slate-300 transition-colors">
+          See How It Works
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chat Demo -->
+  <section class="pb-20 px-6">
+    <div class="max-w-2xl mx-auto glow rounded-2xl border border-slate-800 bg-slate-900/50 p-6 md:p-8">
+      <div class="flex items-center gap-2 mb-6 text-sm text-slate-500">
+        <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+        <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+        <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
+        <span class="ml-2">LinkScout Agent</span>
+      </div>
+      <div class="space-y-4">
+        <div class="flex justify-end">
+          <div class="chat-bubble-user text-sm max-w-md">
+            Find backlink opportunities for mysite.com against ahrefs.com and moz.com
+          </div>
+        </div>
+        <div class="chat-bubble text-sm text-slate-200 max-w-lg">
+          <p class="mb-3">Scanning Common Crawl hyperlink graph...</p>
+          <p class="mb-3">Found <strong class="text-indigo-300">1,247</strong> domains linking to your competitors but not you. Enriching with authority scores...</p>
+          <p>Here are your <strong class="text-indigo-300">top 10 opportunities</strong> ranked by domain authority:</p>
+        </div>
+        <div class="bg-slate-800/50 rounded-lg p-4 text-xs font-mono text-slate-300 overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="text-slate-500 text-left">
+                <th class="pb-2">Domain</th>
+                <th class="pb-2 text-right">PR</th>
+                <th class="pb-2 text-right">Majestic</th>
+                <th class="pb-2 text-right">Tranco</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="py-0.5">techcrunch.com</td><td class="text-right text-indigo-300">6.8</td><td class="text-right">42</td><td class="text-right">89</td></tr>
+              <tr><td class="py-0.5">searchengineland.com</td><td class="text-right text-indigo-300">5.9</td><td class="text-right">487</td><td class="text-right">1,204</td></tr>
+              <tr><td class="py-0.5">neilpatel.com</td><td class="text-right text-indigo-300">5.4</td><td class="text-right">1,102</td><td class="text-right">2,891</td></tr>
+              <tr class="text-slate-500"><td class="py-0.5" colspan="4">... 1,237 more domains</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chat-bubble text-sm text-slate-200 max-w-lg">
+          I can filter these by industry, export as CSV, or help you draft outreach emails. What would you like?
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section id="how" class="py-20 px-6 border-t border-slate-800/50">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">How it works</h2>
+      <p class="text-slate-400 text-center mb-16 max-w-xl mx-auto">Three data sources. One AI agent. Zero dashboards to learn.</p>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+          <div class="w-10 h-10 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-4">
+            <span class="text-indigo-400 font-bold">1</span>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Crawl the link graph</h3>
+          <p class="text-slate-400 text-sm">We scan Common Crawl's hyperlink graph — billions of links across the entire web — to find every domain linking to any site.</p>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+          <div class="w-10 h-10 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-4">
+            <span class="text-indigo-400 font-bold">2</span>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Enrich with authority data</h3>
+          <p class="text-slate-400 text-sm">Every domain gets scored using three independent authority sources: Open PageRank, Majestic Million, and Tranco — so you know which links actually matter.</p>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+          <div class="w-10 h-10 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-4">
+            <span class="text-indigo-400 font-bold">3</span>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Ask, don't click</h3>
+          <p class="text-slate-400 text-sm">Tell the agent what you need in plain English. It runs the analysis, filters by your industry, and delivers actionable results — no training required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- vs Competitors -->
+  <section class="py-20 px-6 border-t border-slate-800/50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Why not just use Ahrefs?</h2>
+      <p class="text-slate-400 text-center mb-12 max-w-xl mx-auto">You could. But most people only use 5% of what they pay for.</p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-slate-800">
+              <th class="text-left py-3 text-slate-500 font-medium"></th>
+              <th class="text-center py-3 text-slate-500 font-medium">Ahrefs</th>
+              <th class="text-center py-3 text-slate-500 font-medium">SEMrush</th>
+              <th class="text-center py-3 font-medium text-indigo-400">LinkScout</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-300">
+            <tr class="border-b border-slate-800/50">
+              <td class="py-3 text-slate-400">Backlink discovery</td>
+              <td class="text-center">&#10003;</td>
+              <td class="text-center">&#10003;</td>
+              <td class="text-center text-indigo-400">&#10003;</td>
+            </tr>
+            <tr class="border-b border-slate-800/50">
+              <td class="py-3 text-slate-400">Competitor gap analysis</td>
+              <td class="text-center">&#10003;</td>
+              <td class="text-center">&#10003;</td>
+              <td class="text-center text-indigo-400">&#10003;</td>
+            </tr>
+            <tr class="border-b border-slate-800/50">
+              <td class="py-3 text-slate-400">Domain authority scores</td>
+              <td class="text-center">1 source</td>
+              <td class="text-center">1 source</td>
+              <td class="text-center text-indigo-400">3 sources</td>
+            </tr>
+            <tr class="border-b border-slate-800/50">
+              <td class="py-3 text-slate-400">AI agent interface</td>
+              <td class="text-center text-slate-600">&#10007;</td>
+              <td class="text-center text-slate-600">&#10007;</td>
+              <td class="text-center text-indigo-400">&#10003;</td>
+            </tr>
+            <tr class="border-b border-slate-800/50">
+              <td class="py-3 text-slate-400">Time to first insight</td>
+              <td class="text-center">~15 min</td>
+              <td class="text-center">~15 min</td>
+              <td class="text-center text-indigo-400">~30 sec</td>
+            </tr>
+            <tr class="border-b border-slate-800/50">
+              <td class="py-3 text-slate-400">Learning curve</td>
+              <td class="text-center">Steep</td>
+              <td class="text-center">Steep</td>
+              <td class="text-center text-indigo-400">None</td>
+            </tr>
+            <tr>
+              <td class="py-3 text-slate-400">Starting price</td>
+              <td class="text-center">$99/mo</td>
+              <td class="text-center">$130/mo</td>
+              <td class="text-center text-indigo-400 font-semibold">$29/mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="py-20 px-6 border-t border-slate-800/50">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Simple pricing</h2>
+      <p class="text-slate-400 text-center mb-12">Start free. Upgrade when you need more.</p>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+          <h3 class="font-semibold text-lg mb-1">Free</h3>
+          <div class="text-3xl font-bold mb-4">$0</div>
+          <ul class="text-sm text-slate-400 space-y-2 mb-6">
+            <li>3 crawls / month</li>
+            <li>1 gap analysis</li>
+            <li>Basic authority scores</li>
+            <li>Table output</li>
+          </ul>
+          <a href="#waitlist" class="block text-center border border-slate-700 hover:border-slate-500 font-medium py-2.5 rounded-lg transition-colors text-sm">
+            Join Waitlist
+          </a>
+        </div>
+
+        <div class="bg-slate-900/50 border-2 border-indigo-500 rounded-xl p-6 relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-xs font-semibold px-3 py-1 rounded-full">
+            Most Popular
+          </div>
+          <h3 class="font-semibold text-lg mb-1">Pro</h3>
+          <div class="text-3xl font-bold mb-4">$29<span class="text-lg text-slate-400 font-normal">/mo</span></div>
+          <ul class="text-sm text-slate-400 space-y-2 mb-6">
+            <li>50 crawls / month</li>
+            <li>Unlimited gap analyses</li>
+            <li>All 3 authority sources</li>
+            <li>CSV + JSON export</li>
+            <li>Priority processing</li>
+          </ul>
+          <a href="#waitlist" class="block text-center bg-indigo-600 hover:bg-indigo-500 font-medium py-2.5 rounded-lg transition-colors text-sm">
+            Join Waitlist
+          </a>
+        </div>
+
+        <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+          <h3 class="font-semibold text-lg mb-1">Agency</h3>
+          <div class="text-3xl font-bold mb-4">$79<span class="text-lg text-slate-400 font-normal">/mo</span></div>
+          <ul class="text-sm text-slate-400 space-y-2 mb-6">
+            <li>200 crawls / month</li>
+            <li>Multiple projects</li>
+            <li>API access</li>
+            <li>White-label reports</li>
+            <li>Team collaboration</li>
+          </ul>
+          <a href="#waitlist" class="block text-center border border-slate-700 hover:border-slate-500 font-medium py-2.5 rounded-lg transition-colors text-sm">
+            Join Waitlist
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section id="waitlist" class="py-20 px-6 border-t border-slate-800/50">
+    <div class="max-w-lg mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Get early access</h2>
+      <p class="text-slate-400 mb-8">We're launching soon. Join the waitlist and be first to try LinkScout.</p>
+
+      <form action="https://formspree.io/f/PLACEHOLDER" method="POST" class="flex flex-col sm:flex-row gap-3">
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder="you@company.com"
+          class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 placeholder-slate-500"
+        >
+        <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 font-semibold px-6 py-3 rounded-lg text-sm transition-colors whitespace-nowrap">
+          Join Waitlist
+        </button>
+      </form>
+      <p class="text-xs text-slate-600 mt-3">No spam. We'll only email you when we launch.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 px-6 border-t border-slate-800/50">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-slate-500 text-sm">
+        <svg class="w-5 h-5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <span>LinkScout</span>
+        <span class="mx-2">·</span>
+        <span>Built on open data</span>
+      </div>
+      <div class="text-sm text-slate-600">
+        Powered by Common Crawl, Open PageRank, Majestic & Tranco
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
