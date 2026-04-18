@@ -1,39 +1,34 @@
 """
-LinkScout API — FastAPI server for the backlink research agent.
+LinkScout API — backlink research, no LLM needed.
 
 Run: uvicorn app:app --reload --port 8000
 """
 
-import json
 import os
-import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from agent import chat
-from engine import list_crawls, get_stored, DB_PATH
-
-# ── In-memory session store (swap for Redis/DB in production) ───────
-
-sessions: dict[str, list[dict]] = {}
+from engine import (
+    list_crawls, get_stored, gap_analysis, validate_domain,
+    crawl_and_store, enrich_pagerank, enrich_majestic, enrich_tranco,
+    DB_PATH,
+)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Startup/shutdown."""
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     yield
-    sessions.clear()
 
 
 app = FastAPI(
     title="LinkScout API",
-    description="AI-powered backlink research",
-    version="0.1.0",
+    description="Backlink research built on open data",
+    version="0.2.0",
     lifespan=lifespan,
 )
 
@@ -48,13 +43,12 @@ app.add_middleware(
 
 # ── Models ──────────────────────────────────────────────────────────
 
-class ChatRequest(BaseModel):
-    message: str
-    session_id: str | None = None
+class CrawlRequest(BaseModel):
+    domain: str
 
-
-class ChatResponse(BaseModel):
-    session_id: str
+class GapRequest(BaseModel):
+    your_domain: str
+    competitor_domain: str
 
 
 # ── Routes ──────────────────────────────────────────────────────────
@@ -71,10 +65,11 @@ async def get_crawls():
 
 
 @app.get("/api/backlinks/{domain}")
-async def get_domain_backlinks(domain: str, limit: int = 100):
+async def get_backlinks(domain: str, limit: int = Query(default=200, le=1000)):
+    domain = validate_domain(domain)
     results = get_stored(domain)
     if results is None:
-        raise HTTPException(404, f"No stored data for {domain}")
+        raise HTTPException(404, f"No stored data for {domain}. Run a crawl first.")
     return {
         "domain": domain,
         "total": len(results),
@@ -82,41 +77,55 @@ async def get_domain_backlinks(domain: str, limit: int = 100):
     }
 
 
-@app.post("/api/chat")
-async def chat_endpoint(req: ChatRequest):
-    """Chat with the LinkScout agent. Returns SSE stream."""
-    session_id = req.session_id or str(uuid.uuid4())
-
-    if session_id not in sessions:
-        sessions[session_id] = []
-
-    sessions[session_id].append({"role": "user", "content": req.message})
-
-    async def event_stream():
-        full_text = ""
-        async for event in chat(sessions[session_id]):
-            if event["type"] == "text":
-                full_text += event["content"]
-            yield f"data: {json.dumps(event)}\n\n"
-
-        # Store assistant response in session
-        if full_text:
-            sessions[session_id].append({"role": "assistant", "content": full_text})
-
-        yield f"data: {json.dumps({'type': 'session', 'session_id': session_id})}\n\n"
-
-    return StreamingResponse(
-        event_stream(),
-        media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "X-Session-Id": session_id,
-        },
-    )
+@app.post("/api/crawl")
+async def crawl(req: CrawlRequest):
+    """Crawl CC hyperlink graph for a domain. Slow (~minutes)."""
+    domain = validate_domain(req.domain)
+    results, crawl_id = crawl_and_store(domain)
+    return {
+        "domain": domain,
+        "crawl_id": crawl_id,
+        "backlink_count": len(results),
+        "top_20": results[:20],
+    }
 
 
-@app.delete("/api/sessions/{session_id}")
-async def delete_session(session_id: str):
-    if session_id in sessions:
-        del sessions[session_id]
-    return {"status": "ok"}
+@app.post("/api/gap")
+async def gap(req: GapRequest):
+    """Find domains linking to competitor but not you."""
+    yours = validate_domain(req.your_domain)
+    competitor = validate_domain(req.competitor_domain)
+    gaps = gap_analysis(yours, competitor)
+    return {
+        "your_domain": yours,
+        "competitor": competitor,
+        "gap_count": len(gaps),
+        "results": gaps[:200],
+    }
+
+
+@app.post("/api/enrich/pagerank")
+async def enrich_pr(api_key: str = Query(..., alias="key")):
+    """Enrich all stored backlink domains with PageRank scores."""
+    count = enrich_pagerank(api_key)
+    return {"matched": count, "source": "Open PageRank"}
+
+
+@app.post("/api/enrich/majestic")
+async def enrich_maj():
+    """Enrich with Majestic Million (free, ~80 MB download)."""
+    count = enrich_majestic()
+    return {"matched": count, "source": "Majestic Million"}
+
+
+@app.post("/api/enrich/tranco")
+async def enrich_tra():
+    """Enrich with Tranco top-1M (free, ~7 MB download)."""
+    count = enrich_tranco()
+    return {"matched": count, "source": "Tranco top-1M"}
+
+
+# Serve static frontend
+static_dir = os.environ.get("STATIC_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "static"))
+if os.path.isdir(static_dir):
+    app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
